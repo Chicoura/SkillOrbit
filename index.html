@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Orbit - Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    :root {
+        --bg-gradient: linear-gradient(135deg, #3D264C, #100716, #3D264C);
+        --card-color: rgba(255, 255, 255, 0.08);
+        --border-color: rgba(255, 255, 255, 0.15);
+        --text-color: #ffffff;
+        --highlight-color: #725387;
+        --glow-color: #725387;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background: var(--bg-gradient);
+        background-size: 300% 300%;
+        animation: gradientMove 10s ease infinite;
+        color: var(--text-color);
+        overflow-x: hidden;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .background-dots {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+        background-size: 22px 22px;
+        opacity: 0.06;
+        z-index: -1;
+    }
+
+    /* ⭐ UPDATED HEADER WITH LOGO IMAGE ⭐ */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 3rem;
+        background-color: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .header-logo-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .header-logo-box img {
+        width: 55px;   /* CHANGE LOGO SIZE HERE */
+        height: auto;
+        filter: drop-shadow(0 0 6px var(--highlight-color));
+    }
+
+    .logo-text {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #f7eaff
+
+;
+        text-shadow: 0 0 10px var(--glow-color);
+    }
+
+    nav a {
+        color: var(--text-color);
+        text-decoration: none;
+        margin: 0 1.2rem;
+        font-weight: 400;
+        transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+        color: var(--highlight-color);
+    }
+
+    /* ⭐ LOGO ABOVE HERO SECTION ⭐ */
+    .hero-logo-container {
+        width: 100%;
+        text-align: center;
+        margin-top: 90px;
+        margin-bottom: -40px;
+    }
+
+    .hero-logo-container img {
+        width: 270px;
+        height: auto;
+        filter: drop-shadow(0 0 10px var(--highlight-color));
+    }
+
+    .hero {
+        height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0rem;
+        position: relative;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        color: var(--highlight-color);
+        text-shadow: 0 0 25px var(--glow-color);
+        margin-bottom: 9rem;
+        margin-top: 10px;
+        animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+        0% { text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color); }
+        50% { text-shadow: 0 0 30px var(--glow-color), 0 0 40px var(--glow-color); }
+        100% { text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color); }
+    }
+
+    .hero p {
+        max-width: 900px;
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        margin-top: -80px;
+        opacity: 0.9;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 0.8rem 2rem;
+        border: 2px solid var(--highlight-color);
+        border-radius: 50px;
+        background: transparent;
+        color: var(--highlight-color);
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .btn:hover {
+        background-color: var(--highlight-color);
+        color: #fff;
+        box-shadow: 0 0 20px var(--glow-color);
+    }
+
+    .features {
+        display: flex;
+        justify-content: space-around;
+        align-items: stretch;
+        flex-wrap: wrap;
+        padding: 4rem 2rem;
+        gap: 2rem;
+    }
+
+    .feature-card {
+        flex: 1 1 300px;
+        background-color: var(--card-color);
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.4s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 0 30px var(--glow-color);
+        border-color: var(--highlight-color);
+    }
+
+    .feature-card h3 {
+        color: var(--highlight-color);
+        margin-bottom: 1rem;
+    }
+
+    .feature-card p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    footer {
+        text-align: center;
+        padding: 2rem;
+        font-size: 0.9rem;
+        border-top: 1px solid var(--border-color);
+        background-color: rgba(0, 0, 0, 0.3);
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        .features {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-dots"></div>
+
+    <!-- ⭐ UPDATED HEADER ⭐ -->
+    <header>
+        <div class="header-logo-box">
+            <img src="logo1.png" alt="SkillOrbit Logo">
+            <span class="logo-text">SkillOrbit</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ⭐ LOGO ABOVE HERO ⭐ -->
+    <div class="hero-logo-container">
+        <img src="logo.png" alt="SkillOrbit Logo">
+    </div>
+
+    <section class="hero" id="home">
+        <h1>Welcome to SkillOrbit</h1>
+        <p>Discover a comprehensive, interactive roadmap designed to help you master Computer Applications — from core principles to advanced innovations — supported by curated resources.</p>
+    </section>
+
+    <section class="features" id="courses">
+
+        <div class="feature-card">
+            <h3>Web Development </h3>
+            <br>
+            <a href="wd.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>DevOps </h3>
+            <br>
+            <a href="do.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Game Development</h3>
+            <br>
+            <a href="gd.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Digital Marketing </h3>
+            <br>
+            <a href="dm.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Data Analytics</h3>
+            <br>
+            <a href="da.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>UI/UX </h3>
+            <br>
+            <a href="ui&ux.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Cyber Security</h3>
+            <br>
+            <a href="cs.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>Cloud Computing</h3>
+            <br>
+            <a href="cc.html" class="btn">Explore Course</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>AI/ML</h3>
+            <br>
+            <a href="ai&ml.html" class="btn">Explore Course</a>
+        </div>
+
+    </section>
+
+    <footer id="contact">
+        📩 chahanabhaskar76@gmail.com<br>
+        © 2025 CourseRoadmap | Designed with 💙 for learners.
+    </footer>
+
+</body>
+</html>

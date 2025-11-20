@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SO_GameDevelopment </title>
+   <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --bg1: #3D264C;
+    --bg2: #100716;
+    --bg3: #3D264C;
+    --card-color: rgba(255, 255, 255, 0.08);
+    --border-color: rgba(255, 255, 255, 0.15);
+    --text-color: #ffffff;
+    --highlight-color: #725387;
+    --glow-color: #725387;
+    --line-thickness: 4px;
+    --dot-size: 25px;
+    --spacing-y: 6rem;
+}
+
+/* Animated Gradient Background */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg1));
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem 0;
+    position: relative;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Subtle background texture */
+.background-dots {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--highlight-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.05;
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.roadmap-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 15px var(--glow-color);
+}
+
+.roadmap-container {
+    position: relative;
+}
+
+/* Central vertical line */
+.roadmap-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--line-thickness);
+    height: 100%;
+    background-color: var(--highlight-color);
+    transform: translateX(-50%);
+    border-radius: 2px;
+    transition: background-color 0.3s ease;
+}
+
+.roadmap-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-y);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Alternate layout */
+.roadmap-item:nth-child(odd) {
+    flex-direction: row;
+}
+.roadmap-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.roadmap-content {
+    width: 45%;
+    padding: 1.5rem;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.roadmap-item:nth-child(odd) .roadmap-content {
+    margin-left: calc(50% + 25px);
+}
+.roadmap-item:nth-child(even) .roadmap-content {
+    margin-right: calc(50% + 25px);
+}
+
+.roadmap-content:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.roadmap-container.focus-mode .roadmap-item:not(.expanded) {
+    opacity: 0.3;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.roadmap-item.expanded .roadmap-content {
+    transform: scale(1.1);
+    border-color: var(--glow-color);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+.roadmap-item.expanded .roadmap-dot {
+    background-color: var(--glow-color);
+    box-shadow: 0 0 15px 5px var(--glow-color);
+    border-color: var(--glow-color);
+}
+
+.roadmap-dot {
+    width: var(--dot-size);
+    height: var(--dot-size);
+    background-color: #3D264C;
+    border: var(--line-thickness) solid var(--highlight-color);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    z-index: 3;
+}
+
+.roadmap-content::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 24px;
+    height: 24px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-left: none;
+    border-bottom: none;
+    z-index: -1;
+    transition: border-color 0.4s ease;
+}
+
+.roadmap-item:nth-child(odd) .roadmap-content::before {
+    left: -12px;
+}
+.roadmap-item:nth-child(even) .roadmap-content::before {
+    right: -12px;
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-top: none;
+    border-right: none;
+    transform: translateY(-50%) rotate(-135deg);
+}
+
+.roadmap-item.expanded .roadmap-content::before {
+    border-color: var(--glow-color);
+}
+
+.roadmap-content h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: var(--highlight-color);
+}
+
+.roadmap-content p.short-desc {
+    margin-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+.roadmap-content .long-desc {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+
+.roadmap-item.expanded .roadmap-content .long-desc {
+    opacity: 1;
+    max-height: 200px;
+}
+.roadmap-content a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roadmap-content a:hover {
+    color: var(--highlight-color);
+    text-shadow: 0 0 10px var(--glow-color);
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+    .roadmap-heading {
+        font-size: 2rem;
+    }
+    .roadmap-container::before {
+        left: 20px;
+    }
+    .roadmap-item {
+        flex-direction: column !important;
+        align-items: flex-start;
+        margin-left: 20px;
+        margin-bottom: 3rem;
+    }
+    .roadmap-dot {
+        position: absolute;
+        left: -20px;
+        top: 0;
+        transform: translateX(0);
+    }
+    .roadmap-content {
+        width: 100%;
+        margin: 0;
+        text-align: left;
+    }
+    .roadmap-content::before {
+        left: -12px;
+        transform: translateY(-50%) rotate(45deg);
+        border-left: none;
+        border-bottom: none;
+        border-right: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+    }
+    .roadmap-item:nth-child(even) .roadmap-content::before {
+        right: auto;
+        left: -12px;
+    }
+    .roadmap-item.expanded .roadmap-content {
+        transform: scale(1.05);
+    }
+}
+</style>
+</head>
+<body>
+
+    <div class="background-dots"></div>
+
+    <div class="container">
+        <h1 class="roadmap-heading">Game Development</h1>
+        <div class="roadmap-container">
+
+            <!-- PHASE 1 -->
+            <div class="roadmap-item" id="item1">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 1: Introduction to Game Development</h3>
+                    <p class="short-desc">Learn how games are made and the fundamentals of game design.</p>
+                    <div class="long-desc">
+                        <p>Start your journey by understanding how games work — from mechanics to storytelling. Learn about <b>game loops</b>, <b>frame rates</b>, and <b>game engines</b>. Explore the difference between <b>2D and 3D games</b>, and study the core principles of <b>game design, logic, and player experience</b>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="roadmap-item" id="item2">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 2: Programming Foundations</h3>
+                    <p class="short-desc">Build a strong foundation in coding for games.</p>
+                    <div class="long-desc">
+                        <p>Learn programming languages commonly used in game development like <b>C++</b> and <b>C#</b>. Understand <b>object-oriented programming (OOP)</b>, <b>loops</b>, <b>functions</b>, <b>arrays</b>, and <b>game physics basics</b>. Practice by creating simple console games like tic-tac-toe or snake.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div class="roadmap-item" id="item3">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 3: 2D Game Development</h3>
+                    <p class="short-desc">Start building your own 2D games using a game engine.</p>
+                    <div class="long-desc">
+                        <p>Work with popular engines like <b>Unity</b> or <b>Godot</b> to create 2D games. Learn about <b>sprites</b>, <b>animations</b>, <b>collisions</b>, and <b>tilemaps</b>. Create simple platformers, top-down shooters, or puzzle games. Implement game states like scoring, health, and levels.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="roadmap-item" id="item4">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 4: Game Art & Animation</h3>
+                    <p class="short-desc">Learn the basics of creating and animating game assets.</p>
+                    <div class="long-desc">
+                        <p>Understand the artistic side of game creation. Learn <b>2D art design</b> using tools like <b>Adobe Photoshop</b>, <b>Illustrator</b>, or <b>Aseprite</b>. Explore <b>character design</b>, <b>animation cycles</b>, <b>UI/UX design</b>, and integrate your art into your game engine.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div class="roadmap-item" id="item5">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 5: 3D Game Development</h3>
+                    <p class="short-desc">Take your skills to the next level with 3D environments and physics.</p>
+                    <div class="long-desc">
+                        <p>Dive into <b>3D game creation</b> using <b>Unity</b> or <b>Unreal Engine</b>. Learn about <b>3D modeling</b>, <b>lighting</b>, <b>rigging</b>, and <b>camera controls</b>. Understand <b>physics engines</b>, <b>collision detection</b>, and <b>AI for NPCs</b>. Create a simple 3D adventure or racing game.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="roadmap-item" id="item6">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 6: Game Physics & Audio</h3>
+                    <p class="short-desc">Bring your games to life with physics and sound effects.</p>
+                    <div class="long-desc">
+                        <p>Learn about <b>game physics</b> — gravity, forces, motion, and collisions. Add <b>sound effects</b>, <b>background music</b>, and <b>voiceovers</b> using tools like <b>FMOD</b> or <b>Audacity</b>. Understand how audio enhances player immersion and mood.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 7 -->
+            <div class="roadmap-item" id="item7">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 7: Game Optimization & Multiplayer Systems</h3>
+                    <p class="short-desc">Optimize performance and explore multiplayer game development.</p>
+                    <div class="long-desc">
+                        <p>Learn techniques to <b>optimize performance</b> — reduce lag, manage assets, and improve frame rates. Dive into <b>networking basics</b> for games. Build simple multiplayer systems using <b>Photon</b> or <b>Unity Netcode</b> and implement <b>leaderboards</b> or <b>real-time chat</b>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 8 -->
+            <div class="roadmap-item" id="item8">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 8: Publishing & Career Preparation</h3>
+                    <p class="short-desc">Publish your games and prepare for a career in the gaming industry.</p>
+                    <div class="long-desc">
+                        <p>Learn how to <b>package and publish</b> your games on platforms like <b>Steam</b>, <b>itch.io</b>, or <b>Play Store</b>. Understand <b>marketing</b> and <b>monetization models</b>. Create a <b>portfolio</b> showcasing your projects, contribute to <b>game jams</b>, and prepare for <b>industry interviews</b>.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="roadmap-item" id="item8">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3> Resources</h3>
+                    <p class="short-desc"></p>
+                    
+                        <a href="https://en.wikipedia.org/wiki/Video_game_development">🌐 Game_development Doc </a></br>
+                        <a href="https://youtu.be/-dGi2Ffdiuk?si=dXOEzUnP50nHrxdB">🎥 Game_development Youtube</a>
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.roadmap-container').addEventListener('click', function(event) {
+            const clickedContent = event.target.closest('.roadmap-content');
+            if (!clickedContent) return;
+
+            const clickedItem = clickedContent.parentElement;
+            const roadmapContainer = this;
+            
+            const isExpanded = clickedItem.classList.contains('expanded');
+
+            // Collapse all other items
+            roadmapContainer.querySelectorAll('.roadmap-item.expanded').forEach(item => {
+                item.classList.remove('expanded');
+            });
+
+            // Toggle the clicked item's expanded state
+            if (!isExpanded) {
+                clickedItem.classList.add('expanded');
+                roadmapContainer.classList.add('focus-mode');
+            } else {
+                roadmapContainer.classList.remove('focus-mode');
+            }
+        });
+    </script>
+</body>
+</html>

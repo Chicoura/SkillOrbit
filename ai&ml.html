@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SO_ArtificialInteligence</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --bg1: #3D264C;
+    --bg2: #100716;
+    --bg3: #3D264C;
+    --card-color: rgba(255, 255, 255, 0.08);
+    --border-color: rgba(255, 255, 255, 0.15);
+    --text-color: #ffffff;
+    --highlight-color: #725387;
+    --glow-color: #725387;
+    --line-thickness: 4px;
+    --dot-size: 25px;
+    --spacing-y: 6rem;
+}
+
+/* Animated Gradient Background */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, var(--bg1), var(--bg2), var(--bg3), var(--bg1));
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem 0;
+    position: relative;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Subtle background texture */
+.background-dots {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--highlight-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.05;
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.roadmap-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 15px var(--glow-color);
+}
+
+.roadmap-container {
+    position: relative;
+}
+
+/* Central vertical line */
+.roadmap-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--line-thickness);
+    height: 100%;
+    background-color: var(--highlight-color);
+    transform: translateX(-50%);
+    border-radius: 2px;
+    transition: background-color 0.3s ease;
+}
+
+.roadmap-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-y);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Alternate layout */
+.roadmap-item:nth-child(odd) {
+    flex-direction: row;
+}
+.roadmap-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.roadmap-content {
+    width: 45%;
+    padding: 1.5rem;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+.roadmap-item:nth-child(odd) .roadmap-content {
+    margin-left: calc(50% + 25px);
+}
+.roadmap-item:nth-child(even) .roadmap-content {
+    margin-right: calc(50% + 25px);
+}
+
+.roadmap-content:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.roadmap-container.focus-mode .roadmap-item:not(.expanded) {
+    opacity: 0.3;
+    transform: scale(0.95);
+    pointer-events: none;
+}
+
+.roadmap-item.expanded .roadmap-content {
+    transform: scale(1.1);
+    border-color: var(--glow-color);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.8);
+    z-index: 10;
+}
+
+.roadmap-item.expanded .roadmap-dot {
+    background-color: var(--glow-color);
+    box-shadow: 0 0 15px 5px var(--glow-color);
+    border-color: var(--glow-color);
+}
+
+.roadmap-dot {
+    width: var(--dot-size);
+    height: var(--dot-size);
+    background-color: #3D264C;
+    border: var(--line-thickness) solid var(--highlight-color);
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    z-index: 3;
+}
+
+.roadmap-content::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: 24px;
+    height: 24px;
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-left: none;
+    border-bottom: none;
+    z-index: -1;
+    transition: border-color 0.4s ease;
+}
+
+.roadmap-item:nth-child(odd) .roadmap-content::before {
+    left: -12px;
+}
+.roadmap-item:nth-child(even) .roadmap-content::before {
+    right: -12px;
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-top: none;
+    border-right: none;
+    transform: translateY(-50%) rotate(-135deg);
+}
+
+.roadmap-item.expanded .roadmap-content::before {
+    border-color: var(--glow-color);
+}
+
+.roadmap-content h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: var(--highlight-color);
+}
+
+.roadmap-content p.short-desc {
+    margin-bottom: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow: hidden;
+}
+
+.roadmap-content .long-desc {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+
+.roadmap-item.expanded .roadmap-content .long-desc {
+    opacity: 1;
+    max-height: 200px;
+}
+.roadmap-content a {
+    color: #996e6e;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.roadmap-content a:hover {
+    color: var(--highlight-color);
+    text-shadow: 0 0 10px var(--glow-color);
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+    .roadmap-heading {
+        font-size: 2rem;
+    }
+    .roadmap-container::before {
+        left: 20px;
+    }
+    .roadmap-item {
+        flex-direction: column !important;
+        align-items: flex-start;
+        margin-left: 20px;
+        margin-bottom: 3rem;
+    }
+    .roadmap-dot {
+        position: absolute;
+        left: -20px;
+        top: 0;
+        transform: translateX(0);
+    }
+    .roadmap-content {
+        width: 100%;
+        margin: 0;
+        text-align: left;
+    }
+    .roadmap-content::before {
+        left: -12px;
+        transform: translateY(-50%) rotate(45deg);
+        border-left: none;
+        border-bottom: none;
+        border-right: 1px solid var(--border-color);
+        border-top: 1px solid var(--border-color);
+    }
+    .roadmap-item:nth-child(even) .roadmap-content::before {
+        right: auto;
+        left: -12px;
+    }
+    .roadmap-item.expanded .roadmap-content {
+        transform: scale(1.05);
+    }
+}
+</style>
+</head>
+<body>
+
+    <div class="background-dots"></div>
+
+    <div class="container">
+        <h1 class="roadmap-heading">Artificial Intelligence & Machine Learning</h1>
+        <div class="roadmap-container">
+
+            <!-- PHASE 1 -->
+            <div class="roadmap-item" id="item1">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 1: Introduction to AI & Python Programming</h3>
+                    <p class="short-desc">Understand AI concepts and start programming with Python.</p>
+                    <div class="long-desc">
+                        <p>Learn what <b>Artificial Intelligence (AI)</b> and <b>Machine Learning (ML)</b> are, their applications, and impact. Get started with <b>Python</b> — data types, loops, functions, libraries, and OOP. Practice problem-solving and write your first AI-inspired programs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 2 -->
+            <div class="roadmap-item" id="item2">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 2: Mathematics & Statistics for ML</h3>
+                    <p class="short-desc">Build the mathematical foundation required for AI and ML.</p>
+                    <div class="long-desc">
+                        <p>Understand essential topics like <b>Linear Algebra</b> (vectors, matrices), <b>Calculus</b> (gradients, derivatives), <b>Probability</b>, and <b>Statistics</b> (mean, variance, distributions). These form the core of algorithms used in machine learning models.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 3 -->
+            <div class="roadmap-item" id="item3">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 3: Data Handling & Preprocessing</h3>
+                    <p class="short-desc">Learn how to collect, clean, and prepare data for analysis.</p>
+                    <div class="long-desc">
+                        <p>Use Python libraries like <b>NumPy</b>, <b>Pandas</b>, and <b>Matplotlib</b> for data manipulation and visualization. Handle missing data, outliers, and encoding. Explore data visualization using <b>Seaborn</b> to understand patterns and insights in datasets.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 4 -->
+            <div class="roadmap-item" id="item4">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 4: Machine Learning Algorithms</h3>
+                    <p class="short-desc">Explore core ML algorithms for prediction and classification.</p>
+                    <div class="long-desc">
+                        <p>Learn about <b>Supervised Learning</b> (Linear Regression, Decision Trees, Random Forests) and <b>Unsupervised Learning</b> (K-Means, PCA). Use <b>scikit-learn</b> for model building, training, and evaluation using metrics like accuracy and confusion matrix.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 5 -->
+            <div class="roadmap-item" id="item5">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 5: Deep Learning Fundamentals</h3>
+                    <p class="short-desc">Dive into neural networks and modern deep learning tools.</p>
+                    <div class="long-desc">
+                        <p>Understand how <b>Artificial Neural Networks (ANNs)</b> work — layers, activation functions, loss functions, and optimizers. Learn to build models using <b>TensorFlow</b> and <b>Keras</b>. Explore <b>CNNs</b> for image recognition and <b>RNNs</b> for sequence data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="roadmap-item" id="item6">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 6: Natural Language Processing (NLP)</h3>
+                    <p class="short-desc">Teach machines to understand and process human language.</p>
+                    <div class="long-desc">
+                        <p>Work with text data using <b>NLTK</b>, <b>spaCy</b>, and <b>Transformers</b>. Learn tokenization, sentiment analysis, and named entity recognition. Explore models like <b>BERT</b> and <b>GPT</b> for advanced NLP applications such as chatbots and text summarization.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 7 -->
+            <div class="roadmap-item" id="item7">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 7: Model Deployment & MLOps</h3>
+                    <p class="short-desc">Learn to deploy, monitor, and scale machine learning models.</p>
+                    <div class="long-desc">
+                        <p>Deploy ML models using <b>Flask</b>, <b>FastAPI</b>, or <b>Streamlit</b>. Understand <b>MLOps</b> tools like <b>Docker</b> and <b>MLflow</b>. Learn version control for data, model retraining, and continuous integration for AI systems in production environments.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHASE 8 -->
+            <div class="roadmap-item" id="item8">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3>Phase 8: Advanced Topics & Career Preparation</h3>
+                    <p class="short-desc">Explore advanced fields and prepare for real-world AI careers.</p>
+                    <div class="long-desc">
+                        <p>Dive into advanced areas like <b>Reinforcement Learning</b>, <b>Computer Vision</b>, and <b>Generative AI</b>. Work on hands-on projects, participate in <b>Kaggle competitions</b>, and build a strong <b>AI/ML portfolio</b>. Learn how to prepare for interviews and certifications.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="roadmap-item" id="item8">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <h3> Resources</h3>
+                    <p class="short-desc"></p>
+                        
+                    
+                        <a href="https://en.wikipedia.org/wiki/Artificial_intelligence">🌐 Artificial_Inteligence Doc </a></br>
+                        <a href="https://youtu.be/9tbaiFIm0HU?si=ZdfJVlbJBw7Dembj">🎥 Artificial_Inteligence Youtube</a>
+                        
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.roadmap-container').addEventListener('click', function(event) {
+            const clickedContent = event.target.closest('.roadmap-content');
+            if (!clickedContent) return;
+
+            const clickedItem = clickedContent.parentElement;
+            const roadmapContainer = this;
+            
+            const isExpanded = clickedItem.classList.contains('expanded');
+
+            // Collapse all other items
+            roadmapContainer.querySelectorAll('.roadmap-item.expanded').forEach(item => {
+                item.classList.remove('expanded');
+            });
+
+            // Toggle the clicked item's expanded state
+            if (!isExpanded) {
+                clickedItem.classList.add('expanded');
+                roadmapContainer.classList.add('focus-mode');
+            } else {
+                roadmapContainer.classList.remove('focus-mode');
+            }
+        });
+    </script>
+</body>
+
+</html>
